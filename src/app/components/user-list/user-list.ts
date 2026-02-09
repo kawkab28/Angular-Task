@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { UserService } from '../../services/user';
 
@@ -14,7 +15,10 @@ export class UserListComponent implements OnInit {
   users: any[] = [];
   page = 1;
 
-  constructor(private userService: UserService) {}
+  constructor(
+    private userService: UserService,
+    private router: Router
+  ) {}
 
   ngOnInit(): void {
     this.loadUsers();
@@ -32,6 +36,9 @@ export class UserListComponent implements OnInit {
       console.log('Users:', users);
       this.users = users;
      });
+  }
+  goToUser(id: number): void {
+    this.router.navigate(['/user', id]);
   }
 
 }
