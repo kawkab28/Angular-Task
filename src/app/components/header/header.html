@@ -1,3 +1,22 @@
 <header class="header">
   <h1>User Directory</h1>
+  <!--Search Field -->
+  <input
+    type="number"
+    placeholder="Search user by ID..."
+    (input)="searchUser($event)"
+  />
+
+  <!-- Search Result -->
+  <div *ngIf="searchResult" class="search-result">
+
+    <p>
+      {{ searchResult.name }}
+    </p>
+
+    <button (click)="goToUser(searchResult.id)">
+      View Details
+    </button>
+
+  </div>
 </header>
